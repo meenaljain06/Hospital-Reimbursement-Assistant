@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Reimbursement Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appView">
+    <header>
+      <h1>🏥 Hospital Reimbursement Assistant</h1>
+      <p class="subtitle">Enter claim details, attach documents, and calculate the payable amount.</p>
+    </header>
+
+    <main>
+      <!-- 1. Patient details -->
+      <section class="card">
+        <h2>1. Patient &amp; Claim Details</h2>
+        <div class="form-grid">
+          <label>Patient Name
+            <input type="text" id="patientName" placeholder="e.g. Anita Sharma" />
+          </label>
+          <label>Patient ID
+            <input type="text" id="patientId" placeholder="e.g. HSP-2041" />
+          </label>
+          <label>Insurance Scheme / Employer
+            <input type="text" id="scheme" placeholder="e.g. CGHS / Star Health" />
+          </label>
+          <label>Claim Date
+            <input type="date" id="claimDate" />
+          </label>
+          <label>Treatment End / Discharge Date
+            <input type="date" id="dischargeDate" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Documents -->
+      <section class="card">
+        <h2>2. Attach Documents</h2>
+        <p class="hint">Upload photos or scans (images or PDF), then <strong>tag each document</strong> (Bill, Prescription…) — the policy check uses the tags to verify required documents are attached.</p>
+        <input type="file" id="docInput" accept="image/*,.pdf" multiple />
+        <div id="docPreviews" class="doc-previews"></div>
+      </section>
+
+      <!-- 3. Reimbursement rules -->
+      <section class="card">
+        <h2>3. Reimbursement Rules</h2>
+        <p class="hint">Set what percentage of each category is covered, and any maximum cap. These are saved for next time.</p>
+        <table id="rulesTable">
+          <thead>
+            <tr><th>Category</th><th>% Covered</th><th>Max Cap (₹, blank = no cap)</th></tr>
+          </thead>
+          <tbody><!-- rows added by app.js --></tbody>
+        </table>
+      </section>
+
+      <!-- 4. Bill items -->
+      <section class="card">
+        <h2>4. Bill Items</h2>
+        <table id="itemsTable">
+          <thead>
+            <tr><th>Category</th><th>Description</th><th>Billed Amount (₹)</th><th>Eligible (₹)</th><th></th></tr>
+          </thead>
+          <tbody><!-- rows added by app.js --></tbody>
+        </table>
+        <button id="addItemBtn" class="secondary">+ Add Bill Item</button>
+
+        <div class="totals">
+          <div>Total Billed: <strong id="totalBilled">₹0.00</strong></div>
+          <div class="payable">Amount Payable: <strong id="totalPayable">₹0.00</strong></div>
+        </div>
+      </section>
+
+      <!-- 5. Policy check -->
+      <section class="card">
+        <h2>5. Policy Check</h2>
+        <p class="hint">Write your reimbursement policy as rules below (saved for next time), then run the check to get a verdict.</p>
+        <div class="form-grid">
+          <label>Claim must be filed within (days of discharge)
+            <input type="number" id="polMaxDays" min="0" placeholder="e.g. 30" />
+          </label>
+          <label>Maximum total claim (₹, blank = no limit)
+            <input type="number" id="polMaxTotal" min="0" placeholder="No limit" />
+          </label>
+        </div>
+        <div class="policy-toggles">
+          <label class="checkbox-label">
+            <input type="checkbox" id="polRequireBill" /> Hospital bill document must be attached
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="polRequireRx" /> Prescription required when medicines are claimed
+          </label>
+        </div>
+        <button id="checkBtn">🔍 Run Policy Check</button>
+        <div id="checkResults"></div>
+      </section>
+
+      <!-- 6. Actions -->
+      <section class="card actions">
+        <button id="saveBtn">💾 Save Claim</button>
+        <button id="printBtn">🖨️ Print Summary</button>
+        <button id="newBtn" class="secondary">🆕 New Claim</button>
+      </section>
+
+      <!-- 6. Saved claims -->
+      <section class="card">
+        <h2>Saved Claims</h2>
+        <div id="claimsList"><p class="hint">No saved claims yet.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden on screen; becomes the printable summary sheet -->
+  <div id="printArea"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
